@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Strip git metadata (deploy under VERCEL_TOKEN owner)
+        run: rm -rf .git
+
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
